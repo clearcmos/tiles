@@ -2,7 +2,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ktlint)
     jacoco
 }
@@ -11,7 +10,7 @@ android {
     namespace = "com.clearcmos.tiles"
     compileSdk = 36
     // Pinned so the read-only nix SDK is never asked to download a different revision.
-    buildToolsVersion = "35.0.0"
+    buildToolsVersion = "36.0.0"
 
     defaultConfig {
         applicationId = "com.clearcmos.tiles"
@@ -68,7 +67,7 @@ jacoco {
 // Only the classes the unit tests can reach without a device are measured; the tile
 // services, activities, and SSH client need Android or a live host and are exempt.
 val coverageClasses =
-    fileTree(layout.buildDirectory.dir("tmp/kotlin-classes/debug")) {
+    fileTree(layout.buildDirectory.dir("intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes")) {
         exclude("**/R.class", "**/R\$*.class", "**/BuildConfig.*", "**/databinding/**")
     }
 

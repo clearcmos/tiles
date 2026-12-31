@@ -93,7 +93,7 @@ plain translucent platform theme and never inflate a view.
 ## Build
 
 The nix devShell pins JDK 17, Gradle, and an SDK with platforms 35 and 36 plus
-build-tools 35.0.0. `buildToolsVersion` is pinned in `app/build.gradle.kts` so the
+build-tools 36.0.0. `buildToolsVersion` is pinned in `app/build.gradle.kts` so the
 read-only nix store SDK is never asked to fetch another revision, and `GRADLE_OPTS` in
 `flake.nix` points aapt2 at the SDK copy for the same reason.
 
@@ -195,3 +195,7 @@ changes.
 - 2026-09-29: SSH keys are ECDSA because jsch's ed25519 lives in Java 15+ multi-release
   classes that Android ignores.
 - 2026-09-29: added CI, dependabot, and the JaCoCo gate under the eng-baseline audit.
+- 2026-12-31: moved to AGP 9.5.3, which needs Gradle 9.6+ and build-tools 36.0.0. AGP compiles
+  Kotlin itself, so the app module no longer applies the Kotlin plugin, and the JaCoCo gate
+  reads classes from `intermediates/built_in_kotlinc`. If that path moves again, the gate
+  measures nothing: check the report's line count after an AGP bump.
