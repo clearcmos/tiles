@@ -21,7 +21,7 @@
           };
           android = pkgs.androidenv.composeAndroidPackages {
             platformVersions = [ "35" "36" ];
-            buildToolsVersions = [ "35.0.0" ];
+            buildToolsVersions = [ "36.0.0" ];
             includeEmulator = false;
             includeSystemImages = false;
           };
@@ -29,12 +29,12 @@
         in
         {
           default = pkgs.mkShell {
-            packages = [ pkgs.jdk17 pkgs.gradle android.androidsdk ];
+            packages = [ pkgs.jdk17 pkgs.gradle_9 android.androidsdk ];
             JAVA_HOME = pkgs.jdk17.home;
             ANDROID_HOME = sdkRoot;
             ANDROID_SDK_ROOT = sdkRoot;
             # Use the SDK's aapt2 instead of the Maven binary so the build never writes into the store path.
-            GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${sdkRoot}/build-tools/35.0.0/aapt2";
+            GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${sdkRoot}/build-tools/36.0.0/aapt2";
           };
         });
     };
