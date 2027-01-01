@@ -1,7 +1,7 @@
 [versions]
 agp = "9.5.3"
 kotlin = "2.4.21"
-ktlint-plugin = "14.2.0"
+ktlint-plugin = "15.0.1"
 appcompat = "1.8.0"
 junit = "4.13.2"
 # Maintained fork of the abandoned com.jcraft:jsch. Verified latest on 2026-09-29.
